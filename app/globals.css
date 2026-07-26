@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-display);
+
+  /* Alpine Glass palette */
+  --color-glacier: var(--glacier);
+  --color-ice: var(--ice);
+  --color-mineral: var(--mineral);
+  --color-deep-water: var(--deep-water);
+  --color-steel: var(--steel);
+  --color-snow-glass: var(--snow-glass);
+  --color-snow-glass-soft: var(--snow-glass-soft);
+  --color-snow-glass-strong: var(--snow-glass-strong);
+  --color-ice-border: var(--ice-border);
+  --color-specular: var(--specular);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-glass: var(--shadow-glass);
+  --shadow-glass-lg: var(--shadow-glass-lg);
+  --blur-glass: var(--glass-blur);
+  --blur-glass-lg: var(--glass-blur-lg);
+
+  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+:root {
+  /* ── Alpine Glass tokens ── */
+  --glacier: #f4f8fb;
+  --ice: #e8f1f6;
+  --mineral: #7ba3b8;
+  --deep-water: #1a3a4a;
+  --steel: #c5d0d6;
+
+  /* Snow glass fill range: 0.14–0.34 — slightly stronger over 3D */
+  --snow-glass-soft: rgba(255, 255, 255, 0.14);
+  --snow-glass: rgba(255, 255, 255, 0.24);
+  --snow-glass-strong: rgba(255, 255, 255, 0.34);
+  --ice-border: rgba(232, 241, 246, 0.55);
+  --specular: rgba(255, 255, 255, 0.55);
+
+  /* Glass recipe */
+  --glass-blur: 20px;
+  --glass-blur-lg: 24px;
+  --glass-saturate: 160%;
+  --shadow-glass:
+    0 1px 0 var(--specular) inset,
+    0 8px 32px rgba(26, 58, 74, 0.06);
+  --shadow-glass-lg:
+    0 1px 0 var(--specular) inset,
+    0 16px 48px rgba(26, 58, 74, 0.1);
+
+  --font-display: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+
+  --background: var(--glacier);
+  --foreground: var(--deep-water);
+  --card: var(--snow-glass-strong);
+  --card-foreground: var(--deep-water);
+  --popover: rgba(244, 248, 251, 0.92);
+  --popover-foreground: var(--deep-water);
+  --primary: var(--deep-water);
+  --primary-foreground: var(--glacier);
+  --secondary: var(--ice);
+  --secondary-foreground: var(--deep-water);
+  --muted: var(--ice);
+  --muted-foreground: color-mix(in srgb, var(--deep-water) 62%, transparent);
+  --accent: color-mix(in srgb, var(--mineral) 18%, var(--ice));
+  --accent-foreground: var(--deep-water);
+  --destructive: oklch(0.55 0.18 25);
+  --border: color-mix(in srgb, var(--steel) 70%, transparent);
+  --input: color-mix(in srgb, var(--steel) 80%, transparent);
+  --ring: var(--mineral);
+  --chart-1: var(--mineral);
+  --chart-2: var(--deep-water);
+  --chart-3: var(--steel);
+  --chart-4: color-mix(in srgb, var(--mineral) 60%, white);
+  --chart-5: color-mix(in srgb, var(--deep-water) 40%, white);
+  --radius: 0.75rem;
+  --sidebar: var(--ice);
+  --sidebar-foreground: var(--deep-water);
+  --sidebar-primary: var(--deep-water);
+  --sidebar-primary-foreground: var(--glacier);
+  --sidebar-accent: var(--snow-glass-strong);
+  --sidebar-accent-foreground: var(--deep-water);
+  --sidebar-border: var(--steel);
+  --sidebar-ring: var(--mineral);
+}
+
+.dark {
+  --background: #0f1c24;
+  --foreground: var(--glacier);
+  --card: rgba(26, 58, 74, 0.55);
+  --card-foreground: var(--glacier);
+  --popover: rgba(15, 28, 36, 0.95);
+  --popover-foreground: var(--glacier);
+  --primary: var(--glacier);
+  --primary-foreground: var(--deep-water);
+  --secondary: color-mix(in srgb, var(--deep-water) 80%, black);
+  --secondary-foreground: var(--glacier);
+  --muted: color-mix(in srgb, var(--deep-water) 70%, black);
+  --muted-foreground: color-mix(in srgb, var(--glacier) 65%, transparent);
+  --accent: color-mix(in srgb, var(--mineral) 30%, transparent);
+  --accent-foreground: var(--glacier);
+  --destructive: oklch(0.65 0.18 25);
+  --border: rgba(197, 208, 214, 0.18);
+  --input: rgba(197, 208, 214, 0.22);
+  --ring: var(--mineral);
+  --snow-glass-soft: rgba(255, 255, 255, 0.06);
+  --snow-glass: rgba(255, 255, 255, 0.1);
+  --snow-glass-strong: rgba(255, 255, 255, 0.14);
+  --ice-border: rgba(197, 208, 214, 0.22);
+  --specular: rgba(255, 255, 255, 0.2);
+  --sidebar: #132430;
+  --sidebar-foreground: var(--glacier);
+  --sidebar-primary: var(--mineral);
+  --sidebar-primary-foreground: var(--glacier);
+  --sidebar-accent: rgba(255, 255, 255, 0.08);
+  --sidebar-accent-foreground: var(--glacier);
+  --sidebar-border: rgba(197, 208, 214, 0.15);
+  --sidebar-ring: var(--mineral);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(
+        ellipse 120% 80% at 50% -20%,
+        color-mix(in srgb, var(--ice) 80%, white),
+        transparent 55%
+      ),
+      linear-gradient(
+        180deg,
+        var(--glacier) 0%,
+        color-mix(in srgb, var(--ice) 40%, var(--glacier)) 100%
+      );
+    background-attachment: fixed;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+    /* Document is the scrollport — proximity snap keeps section pacing sticky */
+    scroll-snap-type: y proximity;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--mineral) 35%, transparent);
+    color: var(--deep-water);
+  }
+}
+
+/* Frosted glass — prefer backdrop-filter; solid ice fallback */
+@layer utilities {
+  .glass-surface {
+    background-color: color-mix(in srgb, var(--ice) 88%, white);
+    border: 1px solid var(--ice-border);
+    box-shadow: var(--shadow-glass);
+  }
+
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .glass-surface {
+      /* Ice tint under translucent fill for readable contrast on the bottle */
+      background-color: color-mix(in srgb, var(--snow-glass) 70%, var(--ice));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    }
+  }
+
+  .glass-surface-lg {
+    background-color: color-mix(in srgb, var(--ice) 90%, white);
+    border: 1px solid var(--ice-border);
+    box-shadow: var(--shadow-glass-lg);
+  }
+
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .glass-surface-lg {
+      background-color: color-mix(in srgb, var(--snow-glass-strong) 65%, var(--ice));
+      -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-saturate));
+      backdrop-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-saturate));
+    }
+  }
+
+  .glass-specular {
+    box-shadow:
+      0 1px 0 var(--specular) inset,
+      0 8px 32px rgba(26, 58, 74, 0.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  .glass-distort {
+    filter: none !important;
+  }
+}
