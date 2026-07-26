@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 import { cn } from "@/lib/utils";
 import { withBasePath } from "@/lib/base-path";
 import { founder } from "@/lib/copy";
@@ -22,6 +20,7 @@ const SIZE_MAP = {
 
 /**
  * Circular portrait of Samuel Maine — used in nav, hero credit, and footer.
+ * Plain <img> so GitHub Pages basePath is not stripped by next/image.
  */
 export function FounderAvatar({
   size = "sm",
@@ -39,13 +38,14 @@ export function FounderAvatar({
         className
       )}
     >
-      <Image
-        src={founder.imageSrc}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={withBasePath(founder.imageSrc)}
         alt={founder.imageAlt}
         width={dims.px}
         height={dims.px}
         className="size-full object-cover object-[center_18%]"
-        priority={size === "xl" || size === "lg"}
+        decoding="async"
       />
     </span>
   );
