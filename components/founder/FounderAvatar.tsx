@@ -3,6 +3,7 @@
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/base-path";
 import { founder } from "@/lib/copy";
 
 type FounderAvatarProps = {
